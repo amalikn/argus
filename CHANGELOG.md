@@ -6,7 +6,7 @@ Summary: Newest entries only; older ones rotate to docs/history (search with --f
 Kind: log
 Budget: 200 lines, 25 KB
 Archive: docs/history/ (`--find`, `--show`)
-Last rotated: 20261010_1822
+Last rotated: 20261223_1703
 ---
 
 # Changelog — Argus Multi-Agent Observability Fork
@@ -20,7 +20,6 @@ Durable project and governance history. Append entries; do not rewrite historica
 - [20260902_1610 — Adapter-wide parse-outcome taxonomy](#20260902_1610--adapter-wide-parse-outcome-taxonomy)
 - [20260902_1540 — M5 defect: a third Codex rollout generation](#20260902_1540--m5-defect-a-third-codex-rollout-generation)
 - [20260902_1030 — Codex and Hermes wired to the webview](#20260902_1030--codex-and-hermes-wired-to-the-webview)
-- [20260902_1010 — Event projection](#20260902_1010--event-projection)
 
 ## 20261223_1701 — Shorter governance-checks block in AGENTS.md (skills TASK-624)
 
@@ -172,39 +171,5 @@ session` red, and that test exists precisely because the parity snapshots would 
 ### Still not verified
 
 No provider has been confirmed to display a session. The extension launches and activates; the render gate has never been run to a pass.
-
----
-
-## 20260902_1010 — Event projection
-
-Added [src/core/view/eventsToSessionDetail.ts](src/core/view/eventsToSessionDetail.ts), which projects a normalized `AgentSession` onto the Claude-shaped `SessionDetail` the webview still consumes.
-Chosen over an event-native renderer because the webview is twelve tabs and roughly 4,600 lines built around `SessionDetail`: a projection makes all twelve work for every provider in one step, where a
-rewrite would make one tab work for three providers and leave six tabs Claude-only until each was ported.
-
-The projection is a bridge with a stated load limit, not the destination. Seventeen event kinds collapse into five `StepType`s, and two things survive nowhere in the target type: the per-event
-`confidence` field, and the payload and provider identity of a `provider.unknown` event. Those belong to the event-native tab that follows.
-
-### Three distinctions the projection preserves
-
-| Distinction                            | Why it is not cosmetic                                                                                                                                      |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| unknown is not absent                  | Dropping a `provider.unknown` event produces the failure that event kind exists to prevent: a provider adds a record type, the adapter notices it, the      |
-|                                        |   projection discards it, and the UI looks complete while under-reporting the session. Unknown events become a neutral `text` step carrying the provider's  |
-|                                        |   own `rawType`                                                                                                                                             |
-| unknown is not an error                | "I do not understand this record" is not "the provider failed". An `error` step would assert a failure that did not happen, and teach users to ignore red   |
-| an unreported outcome is not a success | `tool.result` with no `isError` means the source did not say. `toolSuccess` stays `undefined`; coercing it to `true` invents evidence                       |
-
-The raw payload deliberately does not reach the timeline. It is unbounded provider data and the timeline is read linearly, so one large unknown record would bury the session around it. It stays on the
-event.
-
-### Validation
-
-Nine tests in [tests/events-to-session-detail.test.ts](tests/events-to-session-detail.test.ts), 142 passing overall. The two unknown-event tests were proven able to fail: reverting the policy to
-`return null` turns both red. All five gates pass; checks 291, after `check_architecture_names_every_source_dir` correctly caught `src/core/view` before it was documented.
-
-### Not yet wired
-
-Nothing calls the projection. The webview provider still receives Claude-parsed `SessionDetail` directly, so Codex and Hermes remain unviewable until that call site changes. That is the next step, and
-it is deliberately separate: this commit adds a pure function with tests and changes no existing behaviour.
 
 ---
