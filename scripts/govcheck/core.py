@@ -5,7 +5,8 @@ This file is identical in every governed project (canonical: skill-ai-it `templa
 `helpers.py`, checks in `checks/<family>.py`. Imports point one way: checks -> helpers -> config -> core.
 
 Run through the entry point: `python scripts/check_governance.py [--select FAMILY,...] [--json] [--timings]`. The default output is one line on
-a pass and one line per failure, so an agent's tokens do not grow with the number of checks.
+a pass and one line per failure, so an agent's tokens do not grow with the number of checks. Read-only: it reads the project and writes
+nothing.
 """
 
 from __future__ import annotations
@@ -26,12 +27,19 @@ def fail(check: str, detail: str) -> None:
     Args:
         check: the short name shown before the detail (by convention the check's subject, e.g. `path`, `docs-index`).
         detail: what is wrong and where, in one line.
+
+    Returns:
+        None.
     """
     failures.append(f"{check}: {detail}")
 
 
 def counted() -> None:
-    """Record one assertion actually evaluated. Call it per real comparison, never per function, so the total stays honest."""
+    """Record one assertion actually evaluated. Call it per real comparison, never per function, so the total stays honest.
+
+    Returns:
+        None.
+    """
     global checks_run
     checks_run += 1
 
