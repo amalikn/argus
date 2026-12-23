@@ -37,6 +37,7 @@ The one thing still not true: **no provider has been confirmed to display a sess
 
 ## Open items
 
+- 20261223: `just check` fails before it starts: venv missing at tools-working-cache/argus/venv; run `just setup-python`. (Was reported repaired on 2026-12-23; still red at 17:50.) (from skills TASK-665)
 - [ ] The `@vscode/test-electron` harness is written but does not run. The downloaded VS Code 1.135.0 app bundle ships a single `Code` executable and no `Electron` one, and that binary rejects every
   CLI flag with `bad option`. Committed in a non-working state alongside the `just gate` recipe, so `just gate` currently FAILS. It must also override `--extensions-dir` and `--user-data-dir`, which
   test-electron defaults to `<repo>/.vscode-test/`, inside the repository.
