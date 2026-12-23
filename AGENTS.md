@@ -132,38 +132,12 @@ Before answering, planning, editing, or creating files in this project:
 
 ## Governance coherence checks
 
-This project's governance claims are executable. [`scripts/check_governance.py`](scripts/check_governance.py) turns them into assertions and ``just check`` gates on them. It is stdlib-only and exits
-non-zero on any failure.
+[`scripts/check_governance.py`](scripts/check_governance.py) turns this project's governance claims into assertions; the project's own check recipe gates on them. Run it before calling any durable change done, and after adding, moving, renaming or retiring a file.
 
-**Run it before claiming any durable change is complete**, and after any change that adds, moves, renames, or retires a file. It is cheap and it is the only thing standing between this project's
-documents and silent decay.
-
-### The checker grows with the project
-
-The check count is a coverage signal, not a score. It is expected to rise as the project acquires structure. Extend it on these triggers:
-
-| Change made                                                        | Required checker update                                                                                                  |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Add a document to a cataloged folder                               | None — the coverage check fails until the index links it. That is the intended workflow, not an error to route around    |
-| Add a script or task                                               | Catalog it in `scripts/README.md` and the task runner; coverage fails until then                                         |
-| Add a new **class** of artifact (new folder, new document type)        | Add a `CATALOGS` entry, plus a contract check if the class has a declared filename or frontmatter form                   |
-| Add a generated artifact                                           | Add a `DERIVED` entry; add a provenance check too if the generator can stamp its source into the output                  |
-| State a threshold, rate, deadline, or canonical path in a new file | Register the file in `CONSTANT_SURFACES`; the sync check fails until it is registered                                    |
-| Change a constant's value                                          | Update the owning rule first, then every registered surface, in one pass — the sync check verifies the pass was complete |
-| Rename or move a file                                              | Nothing — path resolution catches every stale reference automatically                                                    |
-| Retire a check                                                     | Record why in `CHANGELOG.md`. A silently deleted check is indistinguishable from one that never existed                  |
-
-### Rules that are not negotiable
-
-- **When a check fails, fix the project, not the check.** Broadening an ignore-list to silence a true positive, or exempting the file that failed, converts a real finding into a permanent blind spot
-  that the next agent has no way to discover.
-- **A new check must be able to fail.** Prove it by breaking the project deliberately and watching it go red. A check that scans an empty set is an assumption wearing a test's clothes.
-- **Text matching does not verify behavior.** Grepping for a threshold's characters does not prove the surrounding logic implements it — a script's output can state a rule its code no longer applies.
-  Where a check must verify behavior, execute the behavior and assert on the result.
-- **Do not enforce history.** Counts and states recorded as past facts are evidence, not live claims. Mark those lines `<!-- count:asat -->` rather than editing the record to satisfy the checker.
-
-Doctrine, the seven check families, and the artifact-to-check inference table: [the governance-checks
-pattern](/Volumes/Data/_ai/_skills/skills_stuff/specialists/project/skill-ai-it/patterns/governance-checks.md).
+- When a check fails, fix the project, not the check. A new check counts only after it has been shown to fail.
+- Text matching does not verify behaviour: where a check must verify behaviour, execute it and assert on the result. Past facts are evidence, not live claims: mark them `<!-- count:asat -->`.
+- Adding a document, script, artifact class, generated file or constant, or retiring a check: follow the [maintenance triggers](/Volumes/Data/_ai/_skills/skills_stuff/specialists/project/skill-ai-it/patterns/governance-checks.md#maintenance-triggers). Doctrine and the
+  seven check families: [the governance-checks pattern](/Volumes/Data/_ai/_skills/skills_stuff/specialists/project/skill-ai-it/patterns/governance-checks.md).
 
 <!-- /managed:skill-ai-it:governance-checks -->
 

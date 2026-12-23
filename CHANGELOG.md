@@ -15,11 +15,16 @@ Durable project and governance history. Append entries; do not rewrite historica
 
 ## Contents
 
+- [20261223_1701 — Shorter governance-checks block in AGENTS.md (skills TASK-624)](#20261223_1701--shorter-governance-checks-block-in-agentsmd-skills-task-624)
 - [20261010_1806 — governed-files standard: just stale, docs, history, history-show and rotate; records rotated](#20261010_1806--governed-files-standard-just-stale-docs-history-history-show-and-rotate-records-rotated)
 - [20260902_1610 — Adapter-wide parse-outcome taxonomy](#20260902_1610--adapter-wide-parse-outcome-taxonomy)
 - [20260902_1540 — M5 defect: a third Codex rollout generation](#20260902_1540--m5-defect-a-third-codex-rollout-generation)
 - [20260902_1030 — Codex and Hermes wired to the webview](#20260902_1030--codex-and-hermes-wired-to-the-webview)
 - [20260902_1010 — Event projection](#20260902_1010--event-projection)
+
+## 20261223_1701 — Shorter governance-checks block in AGENTS.md (skills TASK-624)
+
+- AGENTS.md: the governance-checks block is the short one from skill-ai-it's template; the full rules are in its patterns/governance-checks.md (operator, skills DL-097, TASK-624).
 
 ## 20261010_1806 — governed-files standard: just stale, docs, history, history-show and rotate; records rotated
 
